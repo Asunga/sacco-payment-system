@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - SACCO Payment System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="h3 mb-4">
+            <i class="bi bi-speedometer2"></i> Admin Dashboard
+        </h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total Users</h6>
+                <h2 class="card-text text-primary fw-bold">{{ total_users }}</h2>
+                <small class="text-muted">Active members and staff</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total Members</h6>
+                <h2 class="card-text text-success fw-bold">{{ total_members }}</h2>
+                <small class="text-muted">Registered members</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Total Transactions</h6>
+                <h2 class="card-text text-info fw-bold">{{ total_transactions }}</h2>
+                <small class="text-muted">All payments</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title text-muted">Pending Payments</h6>
+                <h2 class="card-text text-warning fw-bold">{{ pending_invoices }}</h2>
+                <small class="text-muted">Unpaid invoices</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-primary btn-sm me-2">
+                    <i class="bi bi-people"></i> Manage Users
+                </a>
+                <a href="{{ url_for('admin.transactions') }}" class="btn btn-outline-info btn-sm me-2">
+                    <i class="bi bi-receipt"></i> View Transactions
+                </a>
+                <a href="{{ url_for('reports.daily_revenue') }}" class="btn btn-outline-success btn-sm me-2">
+                    <i class="bi bi-bar-chart"></i> Daily Revenue
+                </a>
+                <a href="{{ url_for('admin.audit_logs') }}" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-file-earmark-text"></i> Audit Logs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Reports - SACCO Payment System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="h3 mb-3"><i class="bi bi-bar-chart"></i> Reports</h1>
+        <p class="text-muted">View financial dashboards and exportable reports for daily, monthly, and transaction summaries.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Daily Revenue</h5>
+                <p class="card-text">Track completed transactions over time and compare revenue from day to day.</p>
+                <a href="{{ url_for('reports.daily_revenue') }}" class="btn btn-primary btn-sm">View Daily Revenue</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Monthly Revenue</h5>
+                <p class="card-text">Review monthly performance and spot trends in contributions and collections.</p>
+                <a href="{{ url_for('reports.monthly_revenue') }}" class="btn btn-primary btn-sm">View Monthly Revenue</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Transaction Summary</h5>
+                <p class="card-text">See completed, pending, and failed payment totals for a selected date range.</p>
+                <a href="{{ url_for('reports.transaction_summary') }}" class="btn btn-primary btn-sm">View Summary</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Pending Payments</h5>
+                <p class="card-text">Monitor unpaid or overdue invoices that require follow-up from members.</p>
+                <a href="{{ url_for('reports.pending_payments') }}" class="btn btn-primary btn-sm">View Pending Payments</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Payment Methods</h5>
+                <p class="card-text">Compare transaction volume and value across available payment channels.</p>
+                <a href="{{ url_for('reports.payment_methods') }}" class="btn btn-primary btn-sm">View Payment Methods</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

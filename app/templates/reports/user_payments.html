@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}User Payment History - SACCO Payment System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="h3 mb-3"><i class="bi bi-person-lines-fill"></i> {{ user.full_name }}'s Payment History</h1>
+        <p class="text-muted">A summary of payments made by {{ user.full_name }}.</p>
+    </div>
+</div>
+
+{% if data %}
+<div class="row">
+    <div class="col-12">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Reference</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Payment Method</th>
+                        <th>Invoice</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in data %}
+                    <tr>
+                        <td>{{ transaction.reference }}</td>
+                        <td class="text-end">{{ '{:,.2f}'.format(transaction.amount or 0) }}</td>
+                        <td>{{ transaction.status.capitalize() }}</td>
+                        <td>{{ transaction.payment_method.name if transaction.payment_method else 'N/A' }}</td>
+                        <td>{{ transaction.invoice.invoice_no if transaction.invoice else 'N/A' }}</td>
+                        <td>{{ transaction.created_at.strftime('%Y-%m-%d') if transaction.created_at else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">No payments were found for this user in the selected period.</div>
+{% endif %}
+{% endblock %}
